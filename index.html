@@ -45,7 +45,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ============ 侧边栏 ============ */
 .sidebar{
   position:sticky;top:0;height:100vh;display:flex;flex-direction:column;
-  background:var(--panel);border-right:1px solid var(--border);
+  background:color-mix(in srgb, var(--panel) 74%, transparent);
+  backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);
+  border-right:1px solid var(--border);
   padding:20px 14px 14px;z-index:40;
 }
 .brand{display:flex;align-items:center;gap:11px;padding:4px 8px 18px}
@@ -134,8 +136,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   background:
     radial-gradient(900px 320px at 8% -10%, rgba(47,107,255,.16), transparent 62%),
     radial-gradient(760px 300px at 102% 108%, rgba(139,92,246,.18), transparent 62%),
-    var(--panel);
+    color-mix(in srgb, var(--panel) 68%, transparent);
   background-size:180% 180%, 180% 180%, 100% 100%;
+  backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);
   box-shadow:var(--shadow);
   animation:heroAurora 19s ease-in-out infinite alternate;
 }
@@ -220,7 +223,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 .card{
   display:flex;flex-direction:column;gap:9px;padding:15px 16px 13px;
-  background:var(--panel);border:1px solid var(--border);border-radius:var(--r);
+  background:color-mix(in srgb, var(--panel) 82%, transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--border);border-radius:var(--r);
   box-shadow:var(--shadow);position:relative;overflow:hidden;
   transition:transform .16s cubic-bezier(.2,.7,.3,1), box-shadow .16s, border-color .16s;
 }
@@ -308,21 +313,40 @@ body.minimal .side-foot{margin-top:auto}
 }
 /* ---- 动态背景：整页极光层 ---- */
 body::before{
-  content:"";position:fixed;inset:-20% -10% auto -10%;height:120vh;z-index:0;pointer-events:none;
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   background:
-    radial-gradient(60ch 40ch at 15% 8%, rgba(47,107,255,.10), transparent 60%),
-    radial-gradient(55ch 38ch at 88% 22%, rgba(139,92,246,.10), transparent 62%),
-    radial-gradient(50ch 34ch at 50% 92%, rgba(56,189,248,.07), transparent 65%);
-  background-size:200% 200%, 200% 200%, 200% 200%;
-  animation:pageAurora 34s ease-in-out infinite alternate;
-  filter:blur(6px);
+    radial-gradient(70vw 60vh at 12% 6%,  rgba(47,107,255,.40), transparent 60%),
+    radial-gradient(65vw 55vh at 92% 18%, rgba(139,92,246,.38), transparent 62%),
+    radial-gradient(60vw 50vh at 78% 88%, rgba(56,189,248,.30), transparent 64%),
+    radial-gradient(55vw 45vh at 22% 92%, rgba(236,72,153,.22), transparent 66%);
+  background-size:132% 132%, 132% 132%, 132% 132%, 132% 132%;
+  animation:pageAurora 26s ease-in-out infinite alternate;
+  filter:blur(18px) saturate(1.3);
+}
+/* 整页扫光：一道很淡的光带横扫整个视口 */
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(105deg,
+    transparent 38%,
+    rgba(255,255,255,.55) 48%,
+    rgba(255,255,255,.16) 54%,
+    transparent 62%);
+  transform:translateX(-70%);
+  animation:pageSweep 16s ease-in-out infinite;
+  opacity:.34;
+}
+@keyframes pageSweep{
+  0%   {transform:translateX(-70%)}
+  45%  {transform:translateX(70%)}
+  100% {transform:translateX(70%)}
 }
 @keyframes pageAurora{
-  0%  {background-position:0% 0%, 100% 20%, 40% 100%}
-  50% {background-position:40% 30%, 60% 60%, 70% 60%}
-  100%{background-position:100% 60%, 0% 100%, 0% 20%}
+  0%  {background-position:0% 0%, 100% 0%, 100% 100%, 0% 100%}
+  50% {background-position:18% 22%, 82% 16%, 84% 84%, 16% 78%}
+  100%{background-position:0% 0%, 100% 0%, 100% 100%, 0% 100%}
 }
-html[data-theme="dark"] body::before{opacity:.55}
+html[data-theme="dark"] body::before{opacity:.62}
+html[data-theme="dark"] body::after{opacity:.22}
 
 /* ---- hero 扫光 ---- */
 .hero-light{
@@ -420,7 +444,6 @@ html[data-theme="dark"] .hero-light{ mix-blend-mode:screen; opacity:.35 }
 
       <footer class="footer">
         <span id="footLeft"></span>
-        <span>纯静态 · 单文件 · 无需任何依赖</span>
       </footer>
     </div>
   </div>
