@@ -141,11 +141,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* 底部白色波浪（用页面底色填，形成过渡） */
 .hero-wave{
-  position:absolute;left:0;right:0;bottom:0;height:clamp(58px,7vw,118px);z-index:2;
+  position:absolute;left:0;right:0;bottom:0;height:clamp(26px,2.8vw,48px);z-index:2;
   pointer-events:none;display:block;width:100%;color:var(--bg);
 }
 .hero-wave path{display:block}
-.hero-wave .w-back{opacity:.55}
+.hero-wave .w-back{opacity:.38}
 html[data-theme="dark"] .hero-wave{color:#191d26}
 .hero h1{position:relative;z-index:1;max-width:1180px;margin:0 auto 10px}
 .hero p{position:relative;z-index:1;max-width:1180px;margin:0 auto;color:rgba(255,255,255,.88);font-size:15px;max-width:min(1180px,60ch);text-shadow:0 1px 10px rgba(0,0,0,.5)}
@@ -309,7 +309,7 @@ body.minimal .side-foot{margin-top:auto}
 /* ===== 横幅：视频层 + 压暗 + 不规则波浪 ===== */
 .hero{
   position:relative;overflow:hidden;margin:0;border:0;border-radius:0;
-  padding:clamp(92px,16vw,180px) clamp(22px,5vw,72px) 64px;
+  padding:clamp(92px,16vw,180px) clamp(22px,5vw,72px) 74px;
   background:#0b0e16;color:#fff;isolation:isolate;box-shadow:none;
 }
 .hero-video{
@@ -376,8 +376,8 @@ body.minimal .side-foot{margin-top:auto}
       </div>
       <div class="hero-cta" id="heroCta"></div>
       <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-        <path class="w-back" fill="currentColor" d="M0 78 C 96 44, 210 96, 336 84 C 470 71, 556 34, 690 46 C 828 58, 900 102, 1040 92 C 1170 83, 1276 52, 1440 66 L1440 120 L0 120 Z"/>
-        <path class="w-front" fill="currentColor" d="M0 92 C 128 78, 236 108, 372 100 C 512 92, 604 62, 742 72 C 880 82, 968 116, 1104 108 C 1240 100, 1330 78, 1440 88 L1440 120 L0 120 Z"/>
+        <path class="w-back" fill="currentColor" d="M0 104 C 140 98, 260 112, 400 108 C 540 104, 640 94, 780 99 C 920 104, 1020 114, 1160 110 C 1280 106, 1370 98, 1440 102 L1440 120 L0 120 Z"/>
+        <path class="w-front" fill="currentColor" d="M0 110 C 120 105, 240 116, 380 113 C 520 110, 620 102, 760 106 C 900 110, 1000 118, 1140 115 C 1260 112, 1360 105, 1440 108 L1440 120 L0 120 Z"/>
       </svg>
     </section>
 
