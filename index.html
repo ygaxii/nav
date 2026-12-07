@@ -129,30 +129,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ============ Hero ============ */
 .hero{
-  position:relative;overflow:hidden;margin:0;border:0;border-radius:0;
-  padding:clamp(96px,17vw,190px) clamp(22px,5vw,72px) 56px;
-  background:#0b0e16;
+  position:relative;overflow:hidden;margin:18px 0 12px;
+  padding:clamp(60px,12vw,140px) 30px 30px;
+  border:1px solid var(--border);border-radius:18px;
+  background:#0b0e16 url("https://ygaxii.github.io/huangyou/thumbs/%E7%9D%A1%E7%9C%A0%E5%A7%A6!!%20%E5%B9%BB%E6%83%B3%E9%84%89%E7%9A%84%E5%B0%91%E5%A5%B3%20~%E4%BB%A4%E8%A6%96%E7%95%8C%E6%90%96%E6%99%83%E7%9A%84%E5%A6%96%E6%80%AA%E5%85%94~.jpg") center 28%/cover no-repeat;
+  box-shadow:var(--shadow-lg);
   color:#fff;isolation:isolate;
-  box-shadow:none;
 }
-/* 图铺满 + 轻微模糊，把低分辨率糊开，看起来像氛围底 */
-
-/* 压暗层 */
-
-/* 底部白色波浪（用页面底色填，形成过渡） */
-.hero-wave{
-  position:absolute;left:0;right:0;bottom:0;height:clamp(26px,2.8vw,48px);z-index:2;
-  pointer-events:none;display:block;width:100%;color:var(--bg);
-}
-.hero-wave path{display:block}
-.hero-wave .w-back{opacity:.38}
-html[data-theme="dark"] .hero-wave{color:#191d26}
-.hero h1{position:relative;z-index:1;max-width:1180px;margin:0 auto 10px}
-.hero p{position:relative;z-index:1;max-width:1180px;margin:0 auto;color:rgba(255,255,255,.88);font-size:15px;max-width:min(1180px,60ch);text-shadow:0 1px 10px rgba(0,0,0,.5)}
-.hero .stats{position:relative;z-index:1;max-width:1180px;margin:14px auto 0}
-.hero-cta{position:relative;z-index:1;max-width:1180px;margin:20px auto 0}
 /* 压暗，保证白字可读 */
-
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(to top, rgba(6,8,14,.92) 0%, rgba(6,8,14,.62) 38%, rgba(6,8,14,.20) 72%, rgba(6,8,14,.05) 100%),
+    linear-gradient(to right, rgba(6,8,14,.55) 0%, rgba(6,8,14,0) 60%);
+}
 
 
 .hero > *{position:relative;z-index:1}
@@ -306,16 +296,18 @@ body.minimal .side-foot{margin-top:auto}
   *{transition:none !important;animation:none !important}
   .card:hover{transform:none}
 }
-/* ===== 横幅：视频层 + 压暗 + 不规则波浪 ===== */
+
+/* ============ Hero 横幅（唯一一份） ============ */
 .hero{
   position:relative;overflow:hidden;margin:0;border:0;border-radius:0;
-  padding:clamp(92px,16vw,180px) clamp(22px,5vw,72px) 74px;
+  padding:clamp(96px,16vw,180px) clamp(22px,5vw,72px) 64px;
   background:#0b0e16;color:#fff;isolation:isolate;box-shadow:none;
 }
 .hero-video{
   position:absolute;inset:0;z-index:-2;width:100%;height:100%;
   object-fit:cover;object-position:center 34%;
-  filter:blur(1px) saturate(1.06);pointer-events:none;
+  filter:blur(1px) saturate(1.06);
+  pointer-events:none;
 }
 .hero::after{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -323,10 +315,25 @@ body.minimal .side-foot{margin-top:auto}
     linear-gradient(to top, rgba(6,8,14,.95) 0%, rgba(6,8,14,.70) 42%, rgba(6,8,14,.30) 76%, rgba(6,8,14,.14) 100%),
     linear-gradient(to right, rgba(6,8,14,.78) 0%, rgba(6,8,14,.14) 64%);
 }
-.hero-wave .w-back{opacity:.55}
-@media (prefers-reduced-motion: reduce){
-  .hero-video{filter:none}
+.hero h1{
+  position:relative;z-index:1;margin:0 auto 10px;max-width:1180px;
+  font-size:clamp(23px,3vw,34px);line-height:1.25;letter-spacing:-.5px;font-weight:800;
+  color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.55);
 }
+.hero p{
+  position:relative;z-index:1;margin:0 auto;max-width:1180px;
+  color:rgba(255,255,255,.88);font-size:14.5px;text-shadow:0 1px 10px rgba(0,0,0,.5);
+}
+.hero .stats{position:relative;z-index:1;max-width:1180px;margin:14px auto 0}
+.hero-cta{position:relative;z-index:1;max-width:1180px;margin:20px auto 0}
+.hero-wave{
+  position:absolute;left:0;right:0;bottom:-1px;display:block;
+  width:100%;height:clamp(22px,2.2vw,34px);
+  z-index:3;pointer-events:none;color:var(--bg);
+}
+.hero-wave .w-back{opacity:.45}
+html[data-theme="dark"] .hero-wave{color:#191d26}
+@media (prefers-reduced-motion: reduce){ .hero-video{filter:none} }
 </style>
 </head>
 <body>
@@ -372,8 +379,8 @@ body.minimal .side-foot{margin-top:auto}
       </div>
       <div class="hero-cta" id="heroCta"></div>
       <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-        <path class="w-back" fill="currentColor" d="M0 104 C 140 98, 260 112, 400 108 C 540 104, 640 94, 780 99 C 920 104, 1020 114, 1160 110 C 1280 106, 1370 98, 1440 102 L1440 120 L0 120 Z"/>
-        <path class="w-front" fill="currentColor" d="M0 110 C 120 105, 240 116, 380 113 C 520 110, 620 102, 760 106 C 900 110, 1000 118, 1140 115 C 1260 112, 1360 105, 1440 108 L1440 120 L0 120 Z"/>
+        <path class="w-back" fill="currentColor" d="M0 82 C 96 58, 210 96, 336 88 C 470 80, 556 54, 690 64 C 828 74, 900 100, 1040 94 C 1170 88, 1276 66, 1440 76 L1440 120 L0 120 Z"/>
+        <path class="w-front" fill="currentColor" d="M0 94 C 128 84, 236 106, 372 100 C 512 94, 604 74, 742 82 C 880 90, 968 110, 1104 104 C 1240 98, 1330 84, 1440 90 L1440 120 L0 120 Z"/>
       </svg>
     </section>
 
