@@ -125,7 +125,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .icon-btn:hover{background:var(--panel2);color:var(--text)}
 .hit-num{font-size:12.5px;color:var(--faint);margin-right:6px;font-variant-numeric:tabular-nums}
 
-.wrap{padding:0 28px 60px;max-width:1180px;width:100%;margin:0 auto}
+.wrap{padding:0 28px 60px;max-width:1100px;width:100%;margin:0 auto}
 
 /* ============ Hero ============ */
 .hero{
@@ -316,16 +316,16 @@ body.minimal .side-foot{margin-top:auto}
     linear-gradient(to right, rgba(6,8,14,.78) 0%, rgba(6,8,14,.14) 64%);
 }
 .hero h1{
-  position:relative;z-index:1;margin:0 auto 10px;max-width:1180px;
+  position:relative;z-index:1;margin:0 auto 10px;max-width:1100px;
   font-size:clamp(23px,3vw,34px);line-height:1.25;letter-spacing:-.5px;font-weight:800;
   color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.55);
 }
 .hero p{
-  position:relative;z-index:1;margin:0 auto;max-width:1180px;
+  position:relative;z-index:1;margin:0 auto;max-width:1100px;
   color:rgba(255,255,255,.88);font-size:14.5px;text-shadow:0 1px 10px rgba(0,0,0,.5);
 }
-.hero .stats{position:relative;z-index:1;max-width:1180px;margin:14px auto 0}
-.hero-cta{position:relative;z-index:1;max-width:1180px;margin:20px auto 0}
+.hero .stats{position:relative;z-index:1;max-width:1100px;margin:14px auto 0}
+.hero-cta{position:relative;z-index:1;max-width:1100px;margin:20px auto 0}
 .hero-wave{
   position:absolute;left:0;right:0;bottom:-1px;display:block;
   width:100%;height:clamp(28px,3vw,44px);
@@ -334,6 +334,12 @@ body.minimal .side-foot{margin-top:auto}
 .hero-wave .w-back{opacity:.45}
 html[data-theme="dark"] .hero-wave{color:#191d26}
 @media (prefers-reduced-motion: reduce){ .hero-video{filter:none} }
+/* ===== 单栏：去掉左侧竖栏 ===== */
+.app{grid-template-columns:minmax(0,1fr) !important}
+.sidebar{display:none !important}
+.menu-btn{display:none !important}
+.overlay{display:none !important}
+.wrap{max-width:1180px;margin:0 auto;padding-left:clamp(18px,4vw,40px);padding-right:clamp(18px,4vw,40px)}
 </style>
 </head>
 <body>
@@ -509,7 +515,6 @@ const SITE = {
   /* ---------- 主站直链按钮 ---------- */
   const hl = SITE.hero.link;
   if (hl && hl.url) {
-    const chip = hl.note || hl.url.replace(/^https?:\/\//, "");
     const extras = (hl.extra || []).map((x) =>
       '<a class="btn-ghost" href="' + esc(x.url) + '"' +
         (isExt(x.url) ? ' target="_blank" rel="noopener"' : "") + ">" +
@@ -520,8 +525,7 @@ const SITE = {
       '<a class="btn" href="' + esc(hl.url) + '" target="_blank" rel="noopener">' +
         esc(hl.label || "立即前往") +
         '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>' +
-      "</a>" + extras +
-      '<span class="url-chip" title="主站直链，可直接复制">' + esc(chip) + "</span>";
+      "</a>" + extras;
   }
 
   /* ---------- 侧边栏导航 ---------- */
