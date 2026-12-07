@@ -128,14 +128,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .wrap{padding:0 28px 60px;max-width:1100px;width:100%;margin:0 auto}
 
 /* ============ Hero ============ */
-.hero{
-  position:relative;overflow:hidden;margin:18px 0 12px;
-  padding:clamp(60px,12vw,140px) 30px 30px;
-  border:1px solid var(--border);border-radius:18px;
-  background:#0b0e16 url("https://ygaxii.github.io/huangyou/thumbs/%E7%9D%A1%E7%9C%A0%E5%A7%A6!!%20%E5%B9%BB%E6%83%B3%E9%84%89%E7%9A%84%E5%B0%91%E5%A5%B3%20~%E4%BB%A4%E8%A6%96%E7%95%8C%E6%90%96%E6%99%83%E7%9A%84%E5%A6%96%E6%80%AA%E5%85%94~.jpg") center 28%/cover no-repeat;
-  box-shadow:var(--shadow-lg);
-  color:#fff;isolation:isolate;
-}
 /* 压暗，保证白字可读 */
 .hero::before{
   content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
@@ -281,8 +273,7 @@ body.minimal .side-foot{margin-top:auto}
   .menu-btn{display:block}
   .topbar{padding:10px 16px}
   .wrap{padding:0 16px 50px}
-  .hero{padding:clamp(46px,20vw,80px) 20px 22px;margin-top:14px;border-radius:14px;background-position:center 26%}
-  .grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:11px}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:11px}
   .card{padding:13px 13px 11px}
   .card .host{display:none}
   .search kbd{display:none}
@@ -300,20 +291,23 @@ body.minimal .side-foot{margin-top:auto}
 /* ============ Hero 横幅（唯一一份） ============ */
 .hero{
   position:relative;overflow:hidden;margin:0;border:0;border-radius:0;
-  padding:clamp(96px,16vw,180px) clamp(22px,5vw,72px) 64px;
+  /* 按 16:9（1920×1080）完整显示，但最高不超过 88vh */
+  height:min(56.25vw, 88vh);min-height:320px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 clamp(22px,5vw,72px) clamp(46px,5vw,72px);
   background:#0b0e16;color:#fff;isolation:isolate;box-shadow:none;
 }
 .hero-video{
   position:absolute;inset:0;z-index:-2;width:100%;height:100%;
-  object-fit:cover;object-position:center 34%;
-  filter:blur(1px) saturate(1.06);
+  object-fit:cover;object-position:center center;
+  filter:saturate(1.04);
   pointer-events:none;
 }
 .hero::after{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  /* 只在文字那一带轻压一点，保持「透明面板」的感觉 */
   background:
-    linear-gradient(to top, rgba(6,8,14,.95) 0%, rgba(6,8,14,.70) 42%, rgba(6,8,14,.30) 76%, rgba(6,8,14,.14) 100%),
-    linear-gradient(to right, rgba(6,8,14,.78) 0%, rgba(6,8,14,.14) 64%);
+    linear-gradient(to top, rgba(6,8,14,.72) 0%, rgba(6,8,14,.34) 18%, rgba(6,8,14,.06) 38%, transparent 52%);
 }
 .hero h1{
   position:relative;z-index:1;margin:0 auto 10px;max-width:1100px;
@@ -324,7 +318,7 @@ body.minimal .side-foot{margin-top:auto}
   position:relative;z-index:1;margin:0 auto;max-width:1100px;
   color:rgba(255,255,255,.88);font-size:14.5px;text-shadow:0 1px 10px rgba(0,0,0,.5);
 }
-.hero .stats{position:relative;z-index:1;max-width:1100px;margin:14px auto 0}
+.hero .stats{position:relative;z-index:1;max-width:1020px;margin:14px auto 0}
 .hero-cta{position:relative;z-index:1;max-width:1100px;margin:20px auto 0}
 .hero-wave{
   position:absolute;left:0;right:0;bottom:-1px;display:block;
