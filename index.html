@@ -328,7 +328,7 @@ body.minimal .side-foot{margin-top:auto}
 .hero-cta{position:relative;z-index:1;max-width:1180px;margin:20px auto 0}
 .hero-wave{
   position:absolute;left:0;right:0;bottom:-1px;display:block;
-  width:100%;height:clamp(22px,2.2vw,34px);
+  width:100%;height:clamp(28px,3vw,44px);
   z-index:3;pointer-events:none;color:var(--bg);
 }
 .hero-wave .w-back{opacity:.45}
@@ -379,8 +379,8 @@ html[data-theme="dark"] .hero-wave{color:#191d26}
       </div>
       <div class="hero-cta" id="heroCta"></div>
       <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-        <path class="w-back" fill="currentColor" d="M0 82 C 96 58, 210 96, 336 88 C 470 80, 556 54, 690 64 C 828 74, 900 100, 1040 94 C 1170 88, 1276 66, 1440 76 L1440 120 L0 120 Z"/>
-        <path class="w-front" fill="currentColor" d="M0 94 C 128 84, 236 106, 372 100 C 512 94, 604 74, 742 82 C 880 90, 968 110, 1104 104 C 1240 98, 1330 84, 1440 90 L1440 120 L0 120 Z"/>
+        <path class="w-back" fill="currentColor" d="M0 74 C 96 50, 210 88, 336 80 C 470 72, 556 46, 690 56 C 828 66, 900 92, 1040 86 C 1170 80, 1276 58, 1440 68 L1440 120 L0 120 Z"/>
+        <path class="w-front" fill="currentColor" d="M0 88 C 128 76, 236 100, 372 94 C 512 88, 604 66, 742 74 C 880 82, 968 104, 1104 98 C 1240 92, 1330 76, 1440 82 L1440 120 L0 120 Z"/>
       </svg>
     </section>
 
@@ -680,6 +680,21 @@ const SITE = {
   });
 
   spy();
+})();
+</script>
+<script>
+/* hero-video-autoplay */
+(function () {
+  var v = document.querySelector('video.hero-video');
+  if (!v) return;
+  var tryPlay = function () {
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { /* 被浏览器拦了，等交互 */ });
+  };
+  tryPlay();
+  ['pointerdown', 'touchstart', 'click', 'scroll'].forEach(function (ev) {
+    window.addEventListener(ev, tryPlay, { once: true, passive: true });
+  });
 })();
 </script>
 </body>
