@@ -1,301 +1,127 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>ygaxii 资源站 · 永久地址发布页</title>
-<meta name="description" content="ygaxii 资源站永久地址发布页：现用地址、备用地址、浏览器访问建议。本站共 1254 款资源，每日更新，免费分享无广告。" />
-<meta name="robots" content="index,follow" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%A7%AD%3C/text%3E%3C/svg%3E" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+<title>ygaxii 资源站 - 永久地址发布页</title>
+<meta name="description" content="ygaxii 资源站永久地址发布页，收藏本页获取最新访问地址。本站共 1254 款资源，每日更新，免费分享无广告。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%A7%AD%3C/text%3E%3C/svg%3E">
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{min-height:100%}
-  body{
-    font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-    color:#eef1f7;
-    background:#0b1220;
-    background-image:
-      radial-gradient(1100px 520px at 12% -8%, rgba(79,124,255,.38), transparent 60%),
-      radial-gradient(900px 480px at 88% 0%, rgba(139,92,246,.28), transparent 60%),
-      radial-gradient(900px 520px at 50% 112%, rgba(16,185,129,.18), transparent 60%),
-      linear-gradient(160deg,#0b1220 0%,#0f172a 55%,#0b1220 100%);
-    -webkit-font-smoothing:antialiased;
-    padding:26px 16px 44px;
-  }
-  a{color:inherit;text-decoration:none}
-  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-  ::selection{background:rgba(91,139,255,.35)}
-
-  .wrap{max-width:720px;margin:0 auto}
-
-  /* ---------- 头部 ---------- */
-  .head{text-align:center;padding:18px 0 22px}
-  .logo{
-    width:64px;height:64px;margin:0 auto 14px;border-radius:18px;
-    display:grid;place-items:center;font-size:32px;
-    background:linear-gradient(145deg,#3b82f6,#8b5cf6);
-    box-shadow:0 14px 34px -14px rgba(99,102,241,.9), inset 0 1px 0 rgba(255,255,255,.25);
-  }
-  .head h1{font-size:26px;font-weight:700;letter-spacing:.5px}
-  .head .sub{color:#a8b3c7;font-size:14px;margin-top:6px}
-  .head .badge{
-    display:inline-flex;align-items:center;gap:6px;margin-top:12px;
-    font-size:12px;color:#cfe0ff;background:rgba(79,124,255,.16);
-    border:1px solid rgba(79,124,255,.35);border-radius:999px;padding:4px 12px;
-  }
-
-  /* ---------- 通用卡片 ---------- */
-  .card{
-    background:rgba(20,28,48,.72);
-    border:1px solid rgba(255,255,255,.09);
-    border-radius:18px;
-    box-shadow:0 18px 50px -28px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06);
-    backdrop-filter:blur(10px);
-    padding:20px;
-    margin-top:16px;
-  }
-  .card h2{
-    font-size:14px;font-weight:600;color:#b9c4d8;letter-spacing:1px;
-    display:flex;align-items:center;gap:8px;margin-bottom:12px;
-  }
-  .card h2 .dot{width:7px;height:7px;border-radius:99px;background:#22c55e;box-shadow:0 0 10px #22c55e}
-
-  /* ---------- 提示 ---------- */
-  .notice{
-    background:linear-gradient(135deg, rgba(245,158,11,.16), rgba(245,158,11,.06));
-    border-color:rgba(245,158,11,.4);
-  }
-  .notice h2{color:#fcd34d}
-  .notice h2 .dot{background:#f59e0b;box-shadow:0 0 10px #f59e0b}
-  .notice p{color:#f5e6c4;font-size:14px}
-  .notice p + p{margin-top:6px}
-  .notice b{color:#fff}
-
-  /* ---------- 地址按钮 ---------- */
-  .domain-list{display:flex;flex-direction:column;gap:10px}
-  .domain{
-    display:flex;align-items:center;gap:12px;
-    padding:14px 16px;border-radius:14px;
-    background:rgba(255,255,255,.05);
-    border:1px solid rgba(255,255,255,.1);
-    transition:transform .15s ease, background .15s ease, border-color .15s ease;
-  }
-  .domain:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.2);transform:translateY(-1px)}
-  .domain .idx{
-    flex:0 0 30px;height:30px;border-radius:9px;display:grid;place-items:center;
-    font-size:13px;font-weight:700;color:#dbe6ff;background:rgba(79,124,255,.28);
-  }
-  .domain .txt{flex:1;min-width:0}
-  .domain .name{font-size:15px;font-weight:600;color:#fff}
-  .domain .url{font-size:12px;color:#9fb0cc;word-break:break-all;margin-top:1px}
-  .domain .tag{
-    flex:0 0 auto;font-size:11px;padding:3px 8px;border-radius:999px;
-    background:rgba(34,197,94,.16);color:#86efac;border:1px solid rgba(34,197,94,.3);
-  }
-  .domain .tag.alt{background:rgba(139,92,246,.16);color:#c4b5fd;border-color:rgba(139,92,246,.32)}
-
-  .domain.primary{
-    background:linear-gradient(135deg,#3b82f6,#6d5df6);
-    border-color:rgba(255,255,255,.22);
-    box-shadow:0 14px 34px -16px rgba(79,124,255,.9);
-  }
-  .domain.primary .idx{background:rgba(0,0,0,.18);color:#fff}
-  .domain.primary .url{color:rgba(255,255,255,.82)}
-  .domain.primary .tag{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.35)}
-
-  .domain .copy{
-    flex:0 0 auto;font-size:12px;color:#cbd5e1;
-    border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:5px 9px;
-    background:rgba(0,0,0,.18);transition:background .15s ease;
-  }
-  .domain .copy:hover{background:rgba(0,0,0,.32);color:#fff}
-  .domain.primary .copy{color:#fff;border-color:rgba(255,255,255,.4)}
-
-  .links-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-  .link-btn{
-    display:inline-flex;align-items:center;gap:7px;
-    font-size:13px;color:#cbd5e1;padding:8px 14px;border-radius:11px;
-    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
-    transition:background .15s ease;
-  }
-  .link-btn:hover{background:rgba(255,255,255,.1);color:#fff}
-
-  /* ---------- 浏览器建议 ---------- */
-  .browsers{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-  .browser{
-    display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:12px;
-    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);
-    font-size:13px;color:#dbe4f3;transition:background .15s ease;
-  }
-  .browser:hover{background:rgba(255,255,255,.1);color:#fff}
-  .browser .ico{font-size:16px;line-height:1}
-  .browser .meta{font-size:11px;color:#8fa0ba;display:block;margin-top:1px}
-  .browser-note{font-size:13px;color:#a9b6cb;margin-top:12px;line-height:1.7}
-
-  /* ---------- 底部 ---------- */
-  .foot{text-align:center;color:#8b98ad;font-size:12.5px;padding:24px 4px 6px;line-height:1.9}
-  .foot b{color:#cfe0ff;font-weight:600}
-  .foot .sep{opacity:.35;margin:0 8px}
-
-  /* ---------- 小屏 ---------- */
-  @media (max-width:560px){
-    body{padding:16px 12px 36px}
-    .head h1{font-size:22px}
-    .card{padding:16px;border-radius:16px}
-    .domain{padding:12px 12px;gap:10px}
-    .domain .url{font-size:11px}
-    .domain .tag{display:none}
-    .domain .copy{padding:4px 7px;font-size:11px}
-    .browsers{grid-template-columns:1fr 1fr}
-  }
+*{box-sizing:border-box;margin:0;padding:0;font-weight:300}
+body,body ::-webkit-input-placeholder{font-family:Source Sans Pro,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:#fff;font-weight:300}
+a{text-decoration:none}
+.wrapper{background:#01a982;background:linear-gradient(to bottom right,#01a982 0,#60ae80 100%);overflow:hidden;min-height:100vh;position:relative;left:0;width:100%}
+.bg-bubbles{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1}
+.bg-bubbles li{position:absolute;list-style:none;display:block;width:40px;height:40px;background-color:hsla(0,0%,100%,.15);bottom:-160px;animation:square 25s infinite;transition-timing-function:linear}
+.bg-bubbles li:nth-child(1){left:10%}
+.bg-bubbles li:nth-child(2){left:20%;width:80px;height:80px;animation-delay:2s;animation-duration:17s}
+.bg-bubbles li:nth-child(3){left:25%;animation-delay:4s}
+.bg-bubbles li:nth-child(4){left:40%;width:60px;height:60px;animation-duration:22s;background-color:hsla(0,0%,100%,.25)}
+.bg-bubbles li:nth-child(5){left:70%}
+.bg-bubbles li:nth-child(6){left:80%;width:120px;height:120px;animation-delay:3s;background-color:hsla(0,0%,100%,.2)}
+.bg-bubbles li:nth-child(7){left:32%;width:160px;height:160px;animation-delay:7s}
+.bg-bubbles li:nth-child(8){left:55%;width:20px;height:20px;animation-delay:15s;animation-duration:40s}
+.bg-bubbles li:nth-child(9){left:25%;width:10px;height:10px;animation-delay:2s;animation-duration:40s;background-color:hsla(0,0%,100%,.3)}
+.bg-bubbles li:nth-child(10){left:90%;width:160px;height:160px;animation-delay:11s}
+@keyframes square{0%{transform:translateY(0) rotate(0)}to{transform:translateY(-700px) rotate(600deg)}}
+.main{padding:50px 0;z-index:999;position:relative}
+.main h1{font-size:40px;text-align:center;color:#fff;margin-bottom:10px;text-transform:uppercase;font-weight:600}
+.main .subtitle{text-align:center;color:#eafff7;font-size:16px;margin-bottom:30px;font-weight:400}
+.content{margin:0 auto;width:28%;background:#fff;border-radius:5px}
+.content-top{padding:1.5em}
+.content-top h2{font-size:22px;color:#fff;text-align:center;background:#02a982;padding:12px 0;border-radius:5px;font-weight:400}
+.content-top p{text-align:center;font-size:16px;color:#000;margin-top:15px}
+.content-top ul li{display:block;font-size:15px;color:#000;line-height:1.8em;padding:1em 0 1em 1em;border-bottom:1px solid #e2e0de;font-weight:400}
+.content-top ul li:last-child{border-bottom:0}
+.content-top ul li a{color:#000;font-weight:400}
+.content-top ul li a i{color:#02a982;font-style:normal;display:block;margin:2px 0}
+.content-top ul li span{display:block;color:#999}
+.content-top ul li b{font-weight:600}
+.content-top ul li .name-pink{color:#e56093;font-weight:600}
+.content-top ul li .name-blue{color:#0089ff;font-weight:600}
+.content-top ul li .ok{color:#9cc76b;font-weight:600}
+.content-top ul li .warn{color:red;font-weight:600}
+.content-top ul li .hl{color:#e56093;font-weight:600}
+p.footer{font-size:16px;text-align:center;color:#fff;font-weight:500;margin-top:30px}
+@media (max-width:1366px){.content{width:31%}}
+@media (max-width:1280px){.content{width:32%}}
+@media (max-width:1080px){.content{width:38%}.main h1{font-size:36px}.content-top h2{font-size:20px;padding:10px 0}.content-top p,.content-top ul li,p.footer{font-size:14px}}
+@media (max-width:800px){.main h1{font-size:34px}.content{width:46%}}
+@media (max-width:768px){.main{padding:90px 0}.main h1{margin-bottom:55px}p.footer{margin-top:75px}}
+@media (max-width:736px){.main{padding:70px 0}.main h1{margin-bottom:45px}.content{width:53%}p.footer{margin-top:50px}}
+@media (max-width:667px){.main h1{font-size:32px;margin-bottom:35px}.main{padding:60px 0}.content{width:57%}.content-top h2{font-size:18px}}
+@media (max-width:600px){.main h1{font-size:30px}.content-top{padding:1em}.content{width:62%}}
+@media (max-width:568px){.content{width:68%}}
+@media (max-width:480px){.content{width:78%}.main h1{font-size:28px}p.footer{margin-top:42px}}
+@media (max-width:414px){.content-top h2{font-size:16px}.content{width:85%}.main{padding:50px 0}p.footer{line-height:1.8em;margin:42px auto 0;width:85%}}
+@media (max-width:384px){.main h1{font-size:27px}.content,p.footer{width:90%}p.footer{margin:32px auto 0}}
+@media (max-width:375px){.main h1{font-size:26px;margin-bottom:25px}.main{padding:45px 0}.content,p.footer{width:92%}.content-top h2{padding:8px 0}}
+@media (max-width:320px){.main h1{font-size:24px;margin-bottom:30px}.content-top ul li{padding:1em 0 1em 1em;background-size:13%!important}.content-top{padding:1.2em}.content-top p,.content-top ul li,p.footer{font-size:13px}.content,p.footer{width:90%}}
+@media(max-width:500px){.bg-bubbles,.wrapper{height:auto}}
 </style>
 </head>
 <body>
-<div class="wrap">
-
-  <header class="head">
-    <div class="logo">🧭</div>
-    <h1>ygaxii 资源站</h1>
-    <div class="sub">永久地址发布页 · <b>https://ygxii.xyz/</b> · 请 Ctrl+D 收藏本页</div>
-    <div class="badge">🔞 资源站地址会不定期更换，收藏本页不迷路</div>
-  </header>
-
-  <!-- 提示 -->
-  <section class="card notice">
-    <h2><span class="dot"></span>重要提示</h2>
-    <p><b>勿使用国产浏览器 / 内置浏览器访问</b>（微信、QQ、360、夸克等可能会误报拦截）。</p>
-    <p>建议使用 <b>Chrome / Edge / Firefox</b>，或 <b>Via / X 浏览器 / Alook</b> 等浏览器访问。</p>
-    <p>如果某个地址打不开，直接换下面的备用地址即可，内容每天同步。</p>
-  </section>
-
-  <!-- 地址 -->
-  <section class="card">
-    <h2><span class="dot"></span>现用地址</h2>
-    <div class="domain-list">
-      <a class="domain primary" href="https://ygxii1.com/">
-        <span class="idx">主</span>
-        <span class="txt">
-          <span class="name">黄油站 · 新主站</span>
-          <span class="url">https://ygxii1.com/</span>
-        </span>
-        <span class="tag">现用</span>
-        <button class="copy" type="button" data-copy="https://ygxii1.com/">复制</button>
-      </a>
+<div id="all">
+  <div class="wrapper">
+    <ul class="bg-bubbles">
+      <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+    </ul>
+    <div class="main">
+      <h1>ygaxii 资源站</h1>
+      <div class="subtitle">永久地址发布页</div>
+      <div class="content">
+        <div class="content-top">
+          <h2>请大家 Ctrl+D 收藏本页</h2>
+          <ul>
+            <li>
+              已启用新域名为
+              <br>
+              现用域名： <a href="https://ygxii1.com/" target="_blank" rel="noopener noreferrer"><font class="name-pink">ygxii1.com</font></a><br>
+              备用域名： <a href="https://ygaxii.github.io/huangyou/" target="_blank" rel="noopener noreferrer"><font class="name-blue">ygaxii.github.io/huangyou</font></a><br>
+              请使用新域名访问，并收藏好本发布页！
+            </li>
+            <li>
+              <font color="red">
+                【重要】勿使用国产浏览器访问，可能会出现误报和拦截等奇怪操作
+                <br>
+                1：建议使用 Chrome、Firefox、Edge、Via、Alook、狐猴浏览器、X 等国外浏览器访问
+                <br>
+                2：Chrome: <a href="https://www.google.cn/intl/zh-CN/chrome/" target="_blank" rel="noopener noreferrer"><font color="#525252" style="font-weight:600">官网</font></a> | Edge: <a href="https://www.microsoft.com/zh-cn/edge" target="_blank" rel="noopener noreferrer"><font color="#525252" style="font-weight:600">官网</font></a> | Firefox: <a href="https://www.mozilla.org/zh-CN/firefox/browsers/" target="_blank" rel="noopener noreferrer"><font color="#525252" style="font-weight:600">官网</font></a> | X浏览器: <a href="https://www.xbext.com/" target="_blank" rel="noopener noreferrer"><font color="#525252" style="font-weight:600">官网</font></a> | Via: <a href="https://viayoo.com/zh-cn/" target="_blank" rel="noopener noreferrer"><font color="#525252" style="font-weight:600">官网</font></a>
+              </font>
+            </li>
+            <li style="font-size:15px;color:#e56093;font-weight:600">
+              ygaxii 资源站（主站 · 现用域名）
+              <a href="https://ygxii1.com/" target="_blank" rel="noopener noreferrer"><i>https://ygxii1.com/　<font class="ok">服务器正常</font></i></a>
+            </li>
+            <li style="font-size:15px;color:#0089ff;font-weight:600">
+              备用网站 1（原主站）
+              <a href="https://ygaxii.github.io/huangyou/" target="_blank" rel="noopener noreferrer"><i>https://ygaxii.github.io/huangyou/　<font class="ok">服务器正常</font></i></a>
+            </li>
+            <li style="font-size:15px;color:#0089ff;font-weight:600">
+              备用网站 2
+              <a href="https://ygaxii.github.io/huangyou2/" target="_blank" rel="noopener noreferrer"><i>https://ygaxii.github.io/huangyou2/　<font class="ok">服务器正常</font></i></a>
+            </li>
+            <li style="font-size:15px;color:#0089ff;font-weight:600">
+              备用网站 3
+              <a href="https://ygaxii.github.io/huangyou3/" target="_blank" rel="noopener noreferrer"><i>https://ygaxii.github.io/huangyou3/　<font class="ok">服务器正常</font></i></a>
+            </li>
+            <li style="text-align:center;font-weight:600">
+              求游戏 / 留言 · 全部合集
+              <a href="https://ygxii1.com/qiuyou.html#comments" target="_blank" rel="noopener noreferrer"><i style="font-weight:600;color:#55acee">留言区</i></a>
+              <a href="https://ygxii1.com/collection.html" target="_blank" rel="noopener noreferrer"><i style="font-weight:600;color:#55acee">全部合集</i></a>
+            </li>
+            <li>
+              本站共 1254 款资源，每日更新，免费分享、无广告。
+            </li>
+            <li>
+              <span>以上地址正常运行，如打不开可能是服务器维护，请稍后尝试！</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer">Copyright © ygaxii 资源站 · 本发布页 https://ygxii.xyz/</p>
     </div>
-
-    <h2 style="margin-top:22px"><span class="dot" style="background:#a78bfa;box-shadow:0 0 10px #a78bfa"></span>备用地址</h2>
-    <div class="domain-list">
-      <a class="domain" href="https://ygaxii.github.io/huangyou/">
-        <span class="idx">1</span>
-        <span class="txt">
-          <span class="name">黄油站 · 原主站</span>
-          <span class="url">https://ygaxii.github.io/huangyou/</span>
-        </span>
-        <span class="tag alt">备用</span>
-        <button class="copy" type="button" data-copy="https://ygaxii.github.io/huangyou/">复制</button>
-      </a>
-      <a class="domain" href="https://ygaxii.github.io/huangyou2/">
-        <span class="idx">2</span>
-        <span class="txt">
-          <span class="name">黄油站 · 备用 1</span>
-          <span class="url">https://ygaxii.github.io/huangyou2/</span>
-        </span>
-        <span class="tag alt">备用</span>
-        <button class="copy" type="button" data-copy="https://ygaxii.github.io/huangyou2/">复制</button>
-      </a>
-      <a class="domain" href="https://ygaxii.github.io/huangyou3/">
-        <span class="idx">3</span>
-        <span class="txt">
-          <span class="name">黄油站 · 备用 2</span>
-          <span class="url">https://ygaxii.github.io/huangyou3/</span>
-        </span>
-        <span class="tag alt">备用</span>
-        <button class="copy" type="button" data-copy="https://ygaxii.github.io/huangyou3/">复制</button>
-      </a>
-    </div>
-
-    <div class="links-row">
-      <a class="link-btn" href="https://ygxii1.com/qiuyou.html#comments">💬 求游戏 / 留言</a>
-      <a class="link-btn" href="https://ygxii1.com/collection.html">📚 全部合集</a>
-      <a class="link-btn" href="https://ygxii1.com/help.html">❓ 使用帮助</a>
-    </div>
-  </section>
-
-  <!-- 浏览器建议 -->
-  <section class="card">
-    <h2><span class="dot" style="background:#38bdf8;box-shadow:0 0 10px #38bdf8"></span>浏览器建议</h2>
-    <div class="browsers">
-      <a class="browser" href="https://www.google.cn/intl/zh-CN/chrome/" target="_blank" rel="noopener">
-        <span class="ico">🌐</span>
-        <span>Chrome<span class="meta">推荐 · 官网下载</span></span>
-      </a>
-      <a class="browser" href="https://www.microsoft.com/zh-cn/edge" target="_blank" rel="noopener">
-        <span class="ico">🌊</span>
-        <span>Edge<span class="meta">推荐 · 官网下载</span></span>
-      </a>
-      <a class="browser" href="https://www.mozilla.org/zh-CN/firefox/" target="_blank" rel="noopener">
-        <span class="ico">🦊</span>
-        <span>Firefox<span class="meta">推荐 · 官网下载</span></span>
-      </a>
-      <a class="browser" href="https://viayoo.com/zh-cn/" target="_blank" rel="noopener">
-        <span class="ico">📱</span>
-        <span>Via<span class="meta">手机 · 轻量</span></span>
-      </a>
-      <a class="browser" href="https://www.xbext.com/" target="_blank" rel="noopener">
-        <span class="ico">🚀</span>
-        <span>X 浏览器<span class="meta">手机 · 轻量</span></span>
-      </a>
-      <a class="browser" href="https://alookbrowser.com/" target="_blank" rel="noopener">
-        <span class="ico">🍃</span>
-        <span>Alook<span class="meta">手机 · iOS / Android</span></span>
-      </a>
-    </div>
-    <p class="browser-note">用国产浏览器 / 微信 / QQ 打开可能会提示「危险网站 / 已停止访问」，这是误报，换上面的浏览器即可。</p>
-  </section>
-
-  <footer class="foot">
-    <div>本站共 <b>1254 款资源</b> · 每日更新 · 免费分享 · 无广告</div>
-    <div><span class="sep">|</span>© <span id="year">2027</span> ygaxii 资源站<span class="sep">|</span>永久地址发布页</div>
-  </footer>
-
+  </div>
 </div>
-
-<script>
-(function () {
-  "use strict";
-  // 年份
-  var y = document.getElementById("year");
-  if (y) y.textContent = new Date().getFullYear();
-
-  // 复制地址（点按钮不跳转）
-  document.querySelectorAll("[data-copy]").forEach(function (btn) {
-    btn.addEventListener("click", function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      var text = btn.getAttribute("data-copy");
-      var done = function () {
-        var old = btn.textContent;
-        btn.textContent = "已复制";
-        setTimeout(function () { btn.textContent = old; }, 1200);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function () { fallback(text, done); });
-      } else {
-        fallback(text, done);
-      }
-    });
-  });
-  function fallback(text, done) {
-    var ta = document.createElement("textarea");
-    ta.value = text;
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand("copy"); done(); } catch (e) {}
-    document.body.removeChild(ta);
-  }
-})();
-</script>
 </body>
 </html>
